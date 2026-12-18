@@ -8,6 +8,8 @@ Hai un PDF che ti chiede la password ogni volta che lo apri (estratti conto, bus
 
 Windows 10 o 11 a 64 bit. Non servono permessi di amministratore.
 
+Usi macOS o Linux? C'è una [versione Java](#macos-e-linux).
+
 ## Cosa fa
 
 - **Trascina e sblocca.** Trascini uno o più PDF nella finestra e ottieni la versione senza password.
@@ -39,6 +41,22 @@ Per disinstallarla: Impostazioni di Windows → App → App installate → PDF U
 4. Clicca **Apri cartella** per trovare il PDF sbloccato.
 
 Le password abituali e la cartella di destinazione si gestiscono da **Impostazioni**.
+
+## macOS e Linux
+
+Per gli altri sistemi esiste una versione in Java: un unico file che fa le stesse cose, senza installazione.
+
+**[⬇ Scarica PdfUnlockr.jar](https://github.com/domevite/pdf-unlockr-releases/releases/latest/download/PdfUnlockr.jar)**
+
+1. Installa Java 17 o successivo, se non l'hai già: ad esempio [Eclipse Temurin](https://adoptium.net/).
+2. Scarica `PdfUnlockr.jar` e aprilo con un doppio clic. Da terminale: `java -jar PdfUnlockr.jar`.
+
+Su **macOS**, al primo avvio il sistema blocca i file scaricati che non hanno una firma: fai clic destro sul file, scegli **Apri** e conferma. Se non basta, vai in Impostazioni di Sistema → Privacy e sicurezza e clicca **Apri comunque**.
+
+Differenze rispetto alla versione Windows:
+
+- **Non si aggiorna da sola.** Per passare a una versione nuova si riscarica il file da questa pagina.
+- **Le password salvate** sono cifrate con una chiave conservata in un file leggibile solo dal tuo utente. È una protezione meno forte di quella della versione Windows: evita di salvarle su computer condivisi.
 
 ## Privacy e sicurezza
 
