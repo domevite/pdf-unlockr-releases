@@ -13,6 +13,7 @@ Usi macOS o Linux? C'è una [versione Java](#macos-e-linux).
 ## Cosa fa
 
 - **Trascina e sblocca.** Trascini uno o più PDF nella finestra e ottieni la versione senza password.
+- **Apri senza salvare.** Se vuoi solo leggere il documento, lo apri senza password e senza lasciare copie in giro.
 - **Ricorda le tue password.** Salvi le password che usi di solito: vengono provate in automatico, e ti viene chiesta solo quando nessuna funziona.
 - **Non tocca il contenuto.** Il documento non viene ristampato né convertito: testo selezionabile, font, immagini, segnalibri, link e moduli restano esattamente come nell'originale.
 - **Scegli dove salvare.** Accanto all'originale (`documento.pdf` → `documento_unlocked.pdf`) oppure dove preferisci, chiedendotelo ogni volta.
@@ -36,11 +37,38 @@ Per disinstallarla: Impostazioni di Windows → App → App installate → PDF U
 ## Come si usa
 
 1. Apri PDF Unlockr.
-2. Trascina il PDF nella finestra, oppure clicca **Sfoglia…**.
+2. Trascina il PDF su uno dei due riquadri, oppure cliccalo per scegliere il file:
+   - **Apri senza salvare**: il PDF si apre subito senza password e non lascia copie. Se poi ti serve, lo salvi con **Salva in…**.
+   - **Sblocca e salva**: crea la copia senza password nella cartella che hai scelto.
 3. Se nessuna password salvata apre il documento, inseriscila quando richiesto. Puoi scegliere di salvarla per le volte successive.
 4. Clicca **Apri cartella** per trovare il PDF sbloccato.
 
-Le password abituali e la cartella di destinazione si gestiscono da **Impostazioni**.
+Le password abituali, la cartella di destinazione e la cartella predefinita si gestiscono da **Impostazioni**.
+
+## Dentro Outlook
+
+Un componente aggiuntivo mette PDF Unlockr direttamente nelle email: apri il messaggio con l'allegato protetto e usi i suoi pulsanti.
+
+- **Scarica sbloccato**: scarica l'allegato senza password, pronto da aprire nel tuo lettore PDF.
+- **Anteprima**: mostra l'allegato in una finestra dentro Outlook, senza scaricare nulla.
+- **Password salvate**: le password da provare in automatico.
+
+Funziona nel nuovo Outlook per Windows, in Outlook sul web e in Outlook per Mac, con o senza l'app installata.
+
+**Dall'app Windows:** Impostazioni → **Aggiungi a Outlook…**. L'app prepara il file, apre la pagina giusta e mostra i passaggi.
+
+**A mano:**
+
+1. Scarica **[manifest.xml](https://domevite.github.io/pdf-unlockr-releases/outlook/manifest.xml)** (clic destro → Salva link con nome).
+2. Apri [aka.ms/olksideload](https://aka.ms/olksideload) e scegli **I miei componenti aggiuntivi**.
+3. In fondo, sotto **Componenti aggiuntivi personalizzati**, clicca **Aggiungi un componente aggiuntivo personalizzato** → **Aggiungi da file…** e scegli il file scaricato.
+4. Chiudi e riapri Outlook.
+
+Da sapere:
+
+- Se **Aggiungi da file…** non compare, la tua organizzazione non consente i componenti personalizzati.
+- Le password del componente sono separate da quelle dell'app: restano nel dispositivo, dentro Outlook, e non sono cifrate.
+- L'allegato viene sbloccato nel tuo dispositivo: né il PDF né le password vengono inviati a un server.
 
 ## macOS e Linux
 
