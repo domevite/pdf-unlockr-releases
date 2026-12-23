@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f3f3f3;
+  --line: #d4d4d4;
+  --text: #1f1f1f;
+  --muted: #616161;
+  --accent: #0f6cbd;
+  --accent-text: #ffffff;
+  --danger: #c4314b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1f;
+    --panel: #2b2b2b;
+    --line: #444444;
+    --text: #f2f2f2;
+    --muted: #b0b0b0;
+    --accent: #479ef5;
+    --accent-text: #10202e;
+    --danger: #f1707b;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+header { padding: 12px 14px 8px; }
+h1 { font-size: 16px; margin: 0; }
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+#status { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+button {
+  font: inherit;
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: 0.5; cursor: default; }
+input[type="text"], input[type="password"] {
+  font: inherit;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.box { margin: 0 14px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.box h2 { font-size: 14px; margin: 0 0 6px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > .grow { flex: 1; min-width: 0; }
+.stack > * + * { margin-top: 8px; }
+[hidden] { display: none !important; }
+
+#attachments button { display: block; width: 100%; text-align: left; margin-top: 6px; overflow-wrap: anywhere; }
+
+#toolbar { padding: 0 14px 8px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#toolbar .grow { flex: 1; }
+
+/* Barra verticale sempre presente: la larghezza utile non cambia mentre le pagine si disegnano. */
+#pages { flex: 1; overflow-x: auto; overflow-y: scroll; padding: 0 14px 14px; text-align: center; }
+#pages .page { margin: 0 auto 10px; border: 1px solid var(--line); background: #fff; color: #616161; overflow: hidden; }
+#pages canvas { display: block; width: 100%; height: 100%; }
+
+details { margin: 0 14px 12px; }
+summary { cursor: pointer; padding: 4px 0; }
+#saved li { display: flex; gap: 8px; align-items: center; padding: 4px 0; }
+#saved ul { list-style: none; margin: 0; padding: 0; }
+#saved li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Finestra grande */
+body.viewer #toolbar { padding: 10px 14px 8px; }
+body.viewer #title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+body.viewer #status { margin: 0 14px 8px; }
+body.viewer #prompt { max-width: 420px; }
+select { font: inherit; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--text); max-width: 50%; }
+
+/* Finestra delle password */
+body.settings { overflow: auto; }
+body.settings header p { margin: 6px 0 0; }
+body.settings #status, body.settings #empty { margin: 0 14px 10px; }
+#count { font-size: 14px; margin: 4px 14px 6px; }
+#list { list-style: none; margin: 0 14px 12px; padding: 0; }
+#list li { display: flex; gap: 8px; align-items: center; padding: 8px 10px; margin-bottom: 6px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+#list li .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+#list li .name.unnamed { font-weight: 400; font-style: italic; }
+#list li input { flex: 1; min-width: 0; }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Unlockr</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="style.css?v=160" />
+</head>
+<body class="viewer">
+  <div id="toolbar">
+    <strong id="title">PDF Unlockr</strong>
+    <select id="docs" aria-label="Allegato da mostrare" hidden></select>
+    <span class="grow"></span>
+    <button id="zoomOut" type="button" title="Riduci" aria-label="Riduci" disabled>−</button>
+    <button id="zoomIn" type="button" title="Ingrandisci" aria-label="Ingrandisci" disabled>+</button>
+    <button id="saveCopy" class="primary" type="button" title="Salva una copia del PDF senza password" disabled>Salva copia</button>
+  </div>
+  <p id="status" class="muted">In attesa del PDF…</p>
+
+  <form id="prompt" class="box stack" hidden>
+    <h2>Password richiesta</h2>
+    <p id="promptText" class="muted"></p>
+    <input id="promptPassword" type="password" autocomplete="off" aria-label="Password del PDF" />
+    <label class="row"><input id="promptSave" type="checkbox" checked /> Ricordala su questo dispositivo</label>
+    <div class="row">
+      <button class="primary" type="submit">Apri</button>
+    </div>
+  </form>
+
+  <div id="pages"></div>
+  <script type="module" src="viewer.js?v=160"></script>
+</body>
+</html>

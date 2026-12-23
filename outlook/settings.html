@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Password salvate</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="style.css?v=160" />
+</head>
+<body class="settings">
+  <header>
+    <h1>Password salvate</h1>
+    <p class="muted">Vengono provate in automatico su ogni allegato, a partire dall'ultima che ha funzionato. Restano in questo dispositivo, dentro Outlook. Per sicurezza il loro contenuto non viene mai mostrato. Quelle inserite nella finestra di un PDF compaiono qui come «Password senza nome»: puoi dare loro un nome per riconoscerle.</p>
+  </header>
+
+  <form id="unlockForm" class="box stack" hidden>
+    <h2>Password principale</h2>
+    <p class="muted">Le password salvate sono cifrate: inserisci la password principale per usarle.</p>
+    <input id="unlockPassword" type="password" autocomplete="off" aria-label="Password principale" />
+    <div class="row">
+      <button class="primary" type="submit">Sblocca</button>
+      <span class="grow"></span>
+      <button id="forgot" type="button">Dimenticata?</button>
+    </div>
+  </form>
+
+  <p id="status" class="muted" hidden></p>
+  <p id="empty" class="muted" hidden>Nessuna password salvata.</p>
+  <h2 id="count" hidden></h2>
+  <ul id="list"></ul>
+
+  <form id="addForm" class="box stack">
+    <h2>Aggiungi una password</h2>
+    <input id="addLabel" type="text" placeholder="Nome (facoltativo), ad esempio «Buste paga»" aria-label="Nome" />
+    <input id="addPassword" type="password" placeholder="Password" autocomplete="off" aria-label="Password" />
+    <div class="row"><button class="primary" type="submit">Aggiungi</button></div>
+  </form>
+
+  <form id="protectForm" class="box stack" hidden>
+    <h2 id="protectTitle"></h2>
+    <p id="protectText" class="muted"></p>
+    <input id="protectNew" type="password" autocomplete="new-password" placeholder="Password principale" aria-label="Nuova password principale" />
+    <input id="protectAgain" type="password" autocomplete="new-password" placeholder="Ripetila" aria-label="Ripeti la password principale" />
+    <p id="protectError" class="error" hidden></p>
+    <div class="row">
+      <button id="protectSubmit" type="submit"></button>
+      <button id="unprotect" type="button">Togli la protezione</button>
+    </div>
+  </form>
+
+  <script type="module" src="settings.js?v=160"></script>
+</body>
+</html>

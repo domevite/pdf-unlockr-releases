@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Componente aggiuntivo di Outlook: si installa da "Aggiungi un componente aggiuntivo personalizzato > Aggiungi da file". -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>44df13ab-6de1-429c-b420-3ee267e80fbb</Id>
+  <Version>1.4.1.0</Version>
+  <ProviderName>PDF Unlockr</ProviderName>
+  <DefaultLocale>it-IT</DefaultLocale>
+  <DisplayName DefaultValue="PDF Unlockr" />
+  <Description DefaultValue="Apre gli allegati PDF protetti da password usando le password salvate, senza doverle digitare." />
+  <IconUrl DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-64.png" />
+  <HighResolutionIconUrl DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-128.png" />
+  <SupportUrl DefaultValue="https://github.com/domevite/pdf-unlockr-releases" />
+  <AppDomains>
+    <AppDomain>https://domevite.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.8" />
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/taskpane.html?v=150" />
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" />
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.8">
+          <bt:Set Name="Mailbox" />
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <FunctionFile resid="Commands.Url" />
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="pdfUnlockrGroup">
+                  <Label resid="Group.Label" />
+                  <Control xsi:type="Button" id="pdfUnlockrDownloadButton">
+                    <Label resid="Download.Label" />
+                    <Supertip>
+                      <Title resid="Download.Label" />
+                      <Description resid="Download.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>downloadUnlockedPdf</FunctionName>
+                    </Action>
+                  </Control>
+                  <Control xsi:type="Button" id="pdfUnlockrPreviewButton">
+                    <Label resid="Preview.Label" />
+                    <Supertip>
+                      <Title resid="Preview.Label" />
+                      <Description resid="Preview.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>previewProtectedPdf</FunctionName>
+                    </Action>
+                  </Control>
+                  <Control xsi:type="Button" id="pdfUnlockrPasswordsButton">
+                    <Label resid="Passwords.Label" />
+                    <Supertip>
+                      <Title resid="Passwords.Label" />
+                      <Description resid="Passwords.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>managePasswords</FunctionName>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-16.png" />
+          <bt:Image id="Icon.32" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-32.png" />
+          <bt:Image id="Icon.80" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-80.png" />
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Commands.Url" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/commands.html?v=150" />
+          <bt:Url id="Taskpane.Url" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/taskpane.html?v=150" />
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Group.Label" DefaultValue="PDF Unlockr" />
+          <bt:String id="Download.Label" DefaultValue="Scarica sbloccato" />
+          <bt:String id="Preview.Label" DefaultValue="Anteprima" />
+          <bt:String id="Passwords.Label" DefaultValue="Password salvate" />
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Download.Tooltip" DefaultValue="Scarica l'allegato PDF di questa email senza password, usando quelle salvate. Poi si apre dall'avviso di download." />
+          <bt:String id="Preview.Tooltip" DefaultValue="Mostra l'allegato PDF di questa email in una finestra grande, senza scaricare nulla." />
+          <bt:String id="Passwords.Tooltip" DefaultValue="Mostra le password salvate: puoi dare loro un nome, eliminarle o aggiungerne." />
+        </bt:LongStrings>
+      </Resources>
+
+    <!-- Stesso pulsante, con in più il pannello che può restare fissato passando da un'email all'altra. -->
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.8">
+          <bt:Set Name="Mailbox" />
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <FunctionFile resid="Commands.Url" />
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="pdfUnlockrGroup">
+                  <Label resid="Group.Label" />
+                  <Control xsi:type="Button" id="pdfUnlockrDownloadButton">
+                    <Label resid="Download.Label" />
+                    <Supertip>
+                      <Title resid="Download.Label" />
+                      <Description resid="Download.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>downloadUnlockedPdf</FunctionName>
+                    </Action>
+                  </Control>
+                  <Control xsi:type="Button" id="pdfUnlockrPreviewButton">
+                    <Label resid="Preview.Label" />
+                    <Supertip>
+                      <Title resid="Preview.Label" />
+                      <Description resid="Preview.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>previewProtectedPdf</FunctionName>
+                    </Action>
+                  </Control>
+                  <Control xsi:type="Button" id="pdfUnlockrPasswordsButton">
+                    <Label resid="Passwords.Label" />
+                    <Supertip>
+                      <Title resid="Passwords.Label" />
+                      <Description resid="Passwords.Tooltip" />
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16" />
+                      <bt:Image size="32" resid="Icon.32" />
+                      <bt:Image size="80" resid="Icon.80" />
+                    </Icon>
+                    <Action xsi:type="ExecuteFunction">
+                      <FunctionName>managePasswords</FunctionName>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-16.png" />
+          <bt:Image id="Icon.32" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-32.png" />
+          <bt:Image id="Icon.80" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/icons/icon-80.png" />
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Commands.Url" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/commands.html?v=150" />
+          <bt:Url id="Taskpane.Url" DefaultValue="https://domevite.github.io/pdf-unlockr-releases/outlook/taskpane.html?v=150" />
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Group.Label" DefaultValue="PDF Unlockr" />
+          <bt:String id="Download.Label" DefaultValue="Scarica sbloccato" />
+          <bt:String id="Preview.Label" DefaultValue="Anteprima" />
+          <bt:String id="Passwords.Label" DefaultValue="Password salvate" />
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Download.Tooltip" DefaultValue="Scarica l'allegato PDF di questa email senza password, usando quelle salvate. Poi si apre dall'avviso di download." />
+          <bt:String id="Preview.Tooltip" DefaultValue="Mostra l'allegato PDF di questa email in una finestra grande, senza scaricare nulla." />
+          <bt:String id="Passwords.Tooltip" DefaultValue="Mostra le password salvate: puoi dare loro un nome, eliminarle o aggiungerne." />
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <title>PDF Unlockr</title>
+  <!-- Pagina senza interfaccia: contiene la funzione eseguita dal pulsante "Apri PDF protetto". -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <!-- L'ora nell'indirizzo impedisce a Outlook di riusare una copia vecchia dei comandi. -->
+  <script type="module">import("./commands.js?t=" + Date.now());</script>
+</head>
+<body></body>
+</html>
