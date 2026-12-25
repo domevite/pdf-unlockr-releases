@@ -131,7 +131,7 @@ pdfunlockr help                      tutte le opzioni
 
 ## Aggiornamenti
 
-L'app controlla se c'è una nuova versione all'avvio e poi ogni 6 ore, finché resta aperta. Quando la trova la scarica in background e mostra il pulsante **Installa e riavvia**; se lo ignori, l'aggiornamento viene applicato al successivo avvio. Puoi anche controllare a mano da **Impostazioni → Aggiornamenti**.
+L'app controlla se c'è una nuova versione all'avvio e poi ogni 6 ore, finché resta aperta. Quando la trova la scarica in background, indicando la percentuale in basso nella finestra, e poi mostra il pulsante **Installa e riavvia**; se lo ignori, l'aggiornamento viene applicato al successivo avvio. Puoi anche controllare a mano da **Impostazioni → Aggiornamenti**.
 
 Le note di ogni versione sono nella pagina [Releases](https://github.com/domevite/pdf-unlockr-releases/releases).
 
